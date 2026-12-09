@@ -1,0 +1,16 @@
+# Gros fichiers : à conserver localement, jamais dans Git
+*.iso
+*.qcow2
+*.raw
+*.img
+
+# Secrets
+*.pem
+id_*
+tp1_kvm
+tp1_kvm.pem
+!*.pub
+seed-*/
+
+# Les dossiers vides restent suivis grâce à .gitkeep
+!.gitkeep
