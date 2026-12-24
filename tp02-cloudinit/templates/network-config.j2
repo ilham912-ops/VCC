@@ -1,0 +1,15 @@
+version: 2
+ethernets:
+  {{ interface | default('ens3') }}:
+{% if ip %}
+    dhcp4: false
+    addresses:
+      - {{ ip }}
+    routes:
+      - to: default
+        via: {{ gateway }}
+    nameservers:
+      addresses: [{{ gateway }}]
+{% else %}
+    dhcp4: true
+{% endif %}

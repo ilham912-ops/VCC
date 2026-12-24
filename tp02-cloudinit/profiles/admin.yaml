@@ -1,0 +1,8 @@
+packages:
+  - vim-enhanced
+  - curl
+  - wget
+  - bind-utils
+
+service: sshd
+role: admin

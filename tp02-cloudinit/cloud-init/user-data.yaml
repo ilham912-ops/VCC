@@ -1,0 +1,29 @@
+#cloud-config
+hostname: bd2c-vm01
+manage_etc_hosts: true
+
+users:
+  - default
+  - name: etudiant
+    groups: [wheel]
+    shell: /bin/bash
+    sudo: "ALL=(ALL) NOPASSWD:ALL"
+    lock_passwd: true
+    ssh_authorized_keys:
+      - ssh-ed25519 AAAA...REMPLACER_PAR_VOTRE_CLE_PUBLIQUE... bd2c-tp2
+
+ssh_pwauth: false
+disable_root: true
+package_update: true
+
+packages:
+  - nginx
+
+write_files:
+  - path: /etc/motd
+    content: |
+      Laboratoire BD2C — Cloud-Init
+    permissions: '0644'
+
+runcmd:
+  - [sh, -c, 'systemctl enable --now nginx']
